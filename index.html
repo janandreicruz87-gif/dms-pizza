@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> D&M'S PIZZA </title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Skip Navigation Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <a href="#home" class="nav-brand" onclick="navigateTo('home'); return false;" aria-label="D&M'S PIZZA Home">
+                <i class="fas fa-pizza-slice" aria-hidden="true"></i>
+                <span>D&M'S PIZZA</span>
+            </a>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active" data-page="home" role="button" tabindex="0">Home</a>
+                <a href="#menu" class="nav-link" data-page="menu" role="button" tabindex="0">Menu</a>
+                <a href="#order" class="nav-link" data-page="order" role="button" tabindex="0">Order</a>
+                <a href="#orders" class="nav-link" data-page="orders" role="button" tabindex="0" id="nav-orders" style="display:none">My Orders</a>
+                <a href="#dashboard" class="nav-link" data-page="dashboard" role="button" tabindex="0" id="nav-dashboard" style="display:none">Dashboard</a>
+                <a href="#settings" class="nav-link" data-page="settings" role="button" tabindex="0" id="nav-settings" style="display:none">Settings</a>
+                <button class="nav-btn" id="nav-login-btn" data-page="login" aria-label="Login to your account">
+                    <i class="fas fa-sign-in-alt" aria-hidden="true"></i> Login
+                </button>
+                <button class="nav-btn nav-btn-primary" id="nav-register-btn" data-page="register" aria-label="Register for a new account">
+                    <i class="fas fa-user-plus" aria-hidden="true"></i> Register
+                </button>
+                <button class="nav-btn" id="nav-logout-btn" style="display:none" aria-label="Logout of your account">
+                    <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout
+                </button>
+                <div class="nav-user-info" id="nav-user-info" style="display:none" aria-live="polite">
+                    <i class="fas fa-user-circle" aria-hidden="true"></i>
+                    <span id="nav-username"></span>
+                </div>
+                <button class="nav-cart-btn" id="nav-cart-btn" onclick="navigateTo('order')" aria-label="View cart">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+            </div>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="main-content" role="main">
+        <!-- ======================== HOME PAGE ======================== -->
+        <section id="home" class="page active" aria-label="Home">
+            <div class="hero" role="banner">
+                <div class="hero-content">
+                    <h1>Authentic D&M'S PIZZA</h1>
+                    <p>Crafted with passion, baked to perfection</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-lg" onclick="navigateTo('menu')" aria-label="View our menu">
+                            <i class="fas fa-utensils" aria-hidden="true"></i> View Our Menu
+                        </button>
+                        <button class="btn btn-secondary btn-lg" onclick="navigateTo('order')" aria-label="Order now">
+                            <i class="fas fa-shopping-cart" aria-hidden="true"></i> Order Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features" role="region" aria-label="Features">
+                <div class="feature-card">
+                    <i class="fas fa-leaf" aria-hidden="true"></i>
+                    <h3>Fresh Ingredients</h3>
+                    <p>We use only the freshest, locally sourced ingredients for every pizza</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-fire" aria-hidden="true"></i>
+                    <h3>Wood-Fired Oven</h3>
+                    <p>Traditional wood-fired cooking for authentic Italian taste</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-truck" aria-hidden="true"></i>
+                    <h3>Fast Delivery</h3>
+                    <p>Hot pizza delivered to your door in 30 minutes or less</p>
+                </div>
+            </div>
+
+            <div class="popular-pizzas" role="region" aria-label="Popular pizzas">
+                <h2>Popular Pizzas</h2>
+                <div class="pizza-grid" id="home-pizza-grid"></div>
+            </div>
+
+            <div class="cta" role="region" aria-label="Call to action">
+                <h2>Ready to Order?</h2>
+                <p>Get 10% off your first online order! Use code: <strong>PIZZA10</strong></p>
+                <button class="btn btn-primary btn-lg" onclick="navigateTo('order')">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i> Order Now
+                </button>
+            </div>
+        </section>
+
+        <!-- ======================== MENU PAGE ======================== -->
+        <section id="menu" class="page" aria-label="Menu">
+            <div class="page-header">
+                <h1>Our Menu</h1>
+                <p>Explore our delicious selection of handcrafted pizzas</p>
+            </div>
+
+            <div class="menu-filters" role="toolbar" aria-label="Filter menu items">
+                <button class="filter-btn active" data-category="all" aria-pressed="true">All Pizzas</button>
+                <button class="filter-btn" data-category="classic" aria-pressed="false">Classic</button>
+                <button class="filter-btn" data-category="specialty" aria-pressed="false">Specialty</button>
+                <button class="filter-btn" data-category="vegetarian" aria-pressed="false">Vegetarian</button>
+            </div>
+
+            <div class="pizza-grid" id="menu-pizza-grid" role="list"></div>
+        </section>
+
+        <!-- ======================== ORDER PAGE ======================== -->
+        <section id="order" class="page" aria-label="Place an order">
+            <div class="page-header">
+                <h1>Place Your Order</h1>
+                <p>Customize your pizza and order now</p>
+            </div>
+
+            <div class="order-container">
+                <div class="order-pizza-selection" role="region" aria-label="Select pizzas">
+                    <h2>Select Your Pizza</h2>
+                    <div id="order-pizza-options"></div>
+                </div>
+
+                <div class="order-cart" role="region" aria-label="Shopping cart">
+                    <h2>Your Cart</h2>
+                    <div id="cart-items" aria-live="polite">
+                        <p class="empty-cart">Your cart is empty</p>
+                    </div>
+                    <div class="cart-summary">
+                        <div class="cart-row">
+                            <span>Subtotal</span>
+                            <span id="cart-subtotal">₱0.00</span>
+                        </div>
+                        <div class="cart-row">
+                            <span>Tax (8%)</span>
+                            <span id="cart-tax">₱0.00</span>
+                        </div>
+                        <div class="cart-row">
+                            <span>Delivery</span>
+                            <span id="cart-delivery">₱0.00</span>
+                        </div>
+                        <div class="cart-total">
+                            <span>Total:</span>
+                            <span id="cart-total-price">₱0.00</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-lg btn-block" id="checkout-btn" disabled onclick="proceedToCheckout()" aria-label="Proceed to checkout">
+                        <i class="fas fa-credit-card" aria-hidden="true"></i> Checkout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Order Modal -->
+            <div class="modal" id="order-modal" role="dialog" aria-labelledby="order-modal-title" aria-modal="true">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 id="order-modal-title">Order Details</h2>
+                        <button class="close-modal" onclick="closeModal('order-modal')" aria-label="Close modal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="order-form" novalidate>
+                            <div class="form-group">
+                                <label for="delivery-address">Delivery Address <span class="required" aria-hidden="true">*</span></label>
+                                <input type="text" id="delivery-address" required placeholder="Enter your delivery address" aria-required="true">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone-number">Phone Number <span class="required" aria-hidden="true">*</span></label>
+                                <input type="tel" id="phone-number" required placeholder="Enter your phone number" aria-required="true">
+                            </div>
+                            <div class="form-group">
+                                <label for="order-notes">Special Instructions</label>
+                                <textarea id="order-notes" placeholder="Any special requests? (e.g., extra cheese, no onions)"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="payment-method">Payment Method <span class="required" aria-hidden="true">*</span></label>
+                                <select id="payment-method" required aria-required="true">
+                                    <option value="">Select payment method</option>
+                                    <option value="credit">Credit Card</option>
+                                    <option value="debit">Debit Card</option>
+                                    <option value="cash">Cash on Delivery</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="terms-accept" required aria-required="true">
+                                    I agree to the <a href="#" onclick="return false;">terms and conditions</a>
+                                </label>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn" onclick="closeModal('order-modal')">Cancel</button>
+                        <button class="btn btn-primary" onclick="placeOrder()">
+                            <i class="fas fa-check" aria-hidden="true"></i> Place Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Forgot Password Modal -->
+        <div class="modal" id="forgot-password-modal" role="dialog" aria-labelledby="forgot-password-title" aria-modal="true">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="forgot-password-title">Reset Password</h2>
+                    <button class="close-modal" onclick="closeModal('forgot-password-modal')" aria-label="Close modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="forgot-password-form" novalidate>
+                        <div class="form-group">
+                            <label for="reset-email">Email Address</label>
+                            <input type="email" id="reset-email" required placeholder="Enter your registered email" aria-required="true">
+                        </div>
+                        <div class="form-group">
+                            <label for="reset-new-password">New Password</label>
+                            <input type="password" id="reset-new-password" required placeholder="Enter new password" aria-required="true">
+                        </div>
+                        <div class="form-group">
+                            <label for="reset-confirm-password">Confirm New Password</label>
+                            <input type="password" id="reset-confirm-password" required placeholder="Confirm new password" aria-required="true">
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn" type="button" onclick="closeModal('forgot-password-modal')">Cancel</button>
+                            <button class="btn btn-primary" type="submit">
+                                <i class="fas fa-key" aria-hidden="true"></i> Reset Password
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================== LOGIN PAGE ======================== -->
+        <section id="login" class="page" aria-label="Login">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <i class="fas fa-user-circle" aria-hidden="true"></i>
+                        <h2>Welcome Back</h2>
+                        <p>Sign in to your Pizza Palace account</p>
+                    </div>
+                    <form id="login-form" novalidate>
+                        <div class="form-group">
+                            <label for="login-email">Email Address <span class="required" aria-hidden="true">*</span></label>
+                            <div class="input-group">
+                                <i class="fas fa-envelope" aria-hidden="true"></i>
+                                <input type="email" id="login-email" required placeholder="Enter your email" aria-required="true" autocomplete="email">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password <span class="required" aria-hidden="true">*</span></label>
+                            <div class="input-group">
+                                <i class="fas fa-lock" aria-hidden="true"></i>
+                                <input type="password" id="login-password" required placeholder="Enter your password" aria-required="true" autocomplete="current-password">
+                                <button type="button" class="toggle-password" onclick="togglePasswordVisibility('login-password')" aria-label="Show password">
+                                    <i class="fas fa-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <a href="#" class="forgot-password" onclick="app.openForgotPasswordModal(); return false;">Forgot your password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg btn-block">
+                            <i class="fas fa-sign-in-alt" aria-hidden="true"></i> Sign In
+                        </button>
+                    </form>
+                    <p class="auth-switch">Don't have an account? <a href="#" onclick="navigateTo('register'); return false;">Register here</a></p>
+                    <div class="demo-credentials">
+                        <p><strong>Demo Credentials:</strong></p>
+                        <p>Admin: admin@pizzapalace.com / admin123</p>
+                        <p>User: john@example.com / user123</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== REGISTER PAGE ======================== -->
+        <section id="register" class="page" aria-label="Register">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <i class="fas fa-user-plus" aria-hidden="true"></i>
+                        <h2>Create Account</h2>
+                        <p>Join Pizza Palace today and get 10% off!</p>
+                    </div>
+                    <form id="register-form" novalidate>
+                        <div class="form-group">
+                            <label for="register-name">Full Name <span class="required" aria-hidden="true">*</span></label>
+                            <div class="input-group">
+                                <i class="fas fa-user" aria-hidden="true"></i>
+                                <input type="text" id="register-name" required placeholder="Enter your full name" aria-required="true" autocomplete="name">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email Address <span class="required" aria-hidden="true">*</span></label>
+                            <div class="input-group">
+                                <i class="fas fa-envelope" aria-hidden="true"></i>
+                                <input type="email" id="register-email" required placeholder="Enter your email" aria-required="true" autocomplete="email">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-phone">Phone Number <span class="required" aria-hidden="true">*</span></label>
+                            <div class="input-group">
+                                <i class="fas fa-phone" aria-hidden="true"></i>
+                                <input type="tel" id="register-phone" required placeholder="Enter your phone number" aria-required="true" autocomplete="tel">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Password <span class="required" aria-hidden="true">*</span></label>
+                            <div class="input-group">
+                                <i class="fas fa-lock" aria-hidden="true"></i>
+                                <input type="password" id="register-password" required placeholder="Create a password (min 6 characters)" aria-required="true" autocomplete="new-password">
+                                <button type="button" class="toggle-password" onclick="togglePasswordVisibility('register-password')" aria-label="Show password">
+                                    <i class="fas fa-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-confirm-password">Confirm Password <span class="required" aria-hidden="true">*</span></label>
+                            <div class="input-group">
+                                <i class="fas fa-lock" aria-hidden="true"></i>
+                                <input type="password" id="register-confirm-password" required placeholder="Confirm your password" aria-required="true" autocomplete="new-password">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="register-terms" required aria-required="true">
+                                I agree to the <a href="#" onclick="return false;">terms and conditions</a>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg btn-block">
+                            <i class="fas fa-user-plus" aria-hidden="true"></i> Create Account
+                        </button>
+                    </form>
+                    <p class="auth-switch">Already have an account? <a href="#" onclick="navigateTo('login'); return false;">Sign in here</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== DASHBOARD PAGE (Admin) ======================== -->
+        <section id="dashboard" class="page" aria-label="Admin Dashboard">
+            <div class="dashboard-container">
+                <div class="dashboard-sidebar" role="navigation" aria-label="Dashboard navigation">
+                    <h3><i class="fas fa-tachometer-alt" aria-hidden="true"></i> Dashboard</h3>
+                    <nav class="dashboard-nav">
+                        <a href="#" class="active" data-tab="overview" role="tab" aria-selected="true">
+                            <i class="fas fa-chart-line" aria-hidden="true"></i> Overview
+                        </a>
+                        <a href="#" data-tab="orders" role="tab" aria-selected="false">
+                            <i class="fas fa-shopping-bag" aria-hidden="true"></i> Orders
+                        </a>
+                        <a href="#" data-tab="users" role="tab" aria-selected="false">
+                            <i class="fas fa-users" aria-hidden="true"></i> Users
+                        </a>
+                        <a href="#" data-tab="analytics" role="tab" aria-selected="false">
+                            <i class="fas fa-chart-bar" aria-hidden="true"></i> Analytics
+                        </a>
+                    </nav>
+                </div>
+
+                <div class="dashboard-content" role="tabpanel">
+                    <!-- Overview Tab -->
+                    <div class="dashboard-tab active" id="tab-overview" role="tabpanel" aria-labelledby="tab-overview">
+                        <h2>Overview</h2>
+                        <div class="stats-grid">
+                            <div class="stat-card stat-revenue">
+                                <i class="fas fa-dollar-sign" aria-hidden="true"></i>
+                                <div class="stat-info">
+                                    <h3>Total Revenue</h3>
+                                    <p id="stat-revenue">$0.00</p>
+                                    <small class="stat-change" id="stat-revenue-change"></small>
+                                </div>
+                            </div>
+                            <div class="stat-card stat-orders">
+                                <i class="fas fa-shopping-bag" aria-hidden="true"></i>
+                                <div class="stat-info">
+                                    <h3>Total Orders</h3>
+                                    <p id="stat-orders">0</p>
+                                    <small class="stat-change" id="stat-orders-change"></small>
+                                </div>
+                            </div>
+                            <div class="stat-card stat-users">
+                                <i class="fas fa-users" aria-hidden="true"></i>
+                                <div class="stat-info">
+                                    <h3>Total Users</h3>
+                                    <p id="stat-users">0</p>
+                                    <small class="stat-change" id="stat-users-change"></small>
+                                </div>
+                            </div>
+                            <div class="stat-card stat-popular">
+                                <i class="fas fa-pizza-slice" aria-hidden="true"></i>
+                                <div class="stat-info">
+                                    <h3>Popular Pizza</h3>
+                                    <p id="stat-popular">-</p>
+                                    <small class="stat-change" id="stat-popular-qty"></small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <h3>Revenue Over Time</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="revenue-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Orders Tab -->
+                    <div class="dashboard-tab" id="tab-orders" role="tabpanel" aria-labelledby="tab-orders">
+                        <h2>Orders Management</h2>
+                        <div class="table-filters">
+                            <select id="order-status-filter" onchange="filterOrdersByStatus(this.value)" aria-label="Filter orders by status">
+                                <option value="all">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="processing">Processing</option>
+                                <option value="delivered">Delivered</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table" id="orders-table" aria-label="Orders table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Order ID</th>
+                                        <th scope="col">Customer</th>
+                                        <th scope="col">Items</th>
+                                        <th scope="col">Total</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Date</th>
+                                        <th scope="col">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orders-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Users Tab -->
+                    <div class="dashboard-tab" id="tab-users" role="tabpanel" aria-labelledby="tab-users">
+                        <h2>User Management</h2>
+                        <div class="table-container">
+                            <table class="data-table" id="users-table" aria-label="Users table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">User ID</th>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Email</th>
+                                        <th scope="col">Role</th>
+                                        <th scope="col">Registered</th>
+                                        <th scope="col">Orders</th>
+                                        <th scope="col">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="users-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Analytics Tab -->
+                    <div class="dashboard-tab" id="tab-analytics" role="tabpanel" aria-labelledby="tab-analytics">
+                        <h2>Analytics</h2>
+                        <div class="analytics-grid">
+                            <div class="chart-card">
+                                <h3>Sales by Category</h3>
+                                <div class="chart-wrapper">
+                                    <canvas id="category-chart"></canvas>
+                                </div>
+                            </div>
+                            <div class="chart-card">
+                                <h3>Order Status Distribution</h3>
+                                <div class="chart-wrapper">
+                                    <canvas id="status-chart"></canvas>
+                                </div>
+                            </div>
+                            <div class="chart-card">
+                                <h3>Hourly Orders</h3>
+                                <div class="chart-wrapper">
+                                    <canvas id="hourly-chart"></canvas>
+                                </div>
+                            </div>
+                            <div class="chart-card">
+                                <h3>Monthly Revenue</h3>
+                                <div class="chart-wrapper">
+                                    <canvas id="monthly-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== SETTINGS PAGE ======================== -->
+        <section id="settings" class="page" aria-label="Settings">
+            <div class="settings-container">
+                <h2><i class="fas fa-cog" aria-hidden="true"></i> Settings</h2>
+
+                <div class="settings-section">
+                    <h3>Profile Settings</h3>
+                    <form id="profile-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="settings-name">Full Name</label>
+                                <input type="text" id="settings-name" required placeholder="Your full name">
+                            </div>
+                            <div class="form-group">
+                                <label for="settings-email">Email Address</label>
+                                <input type="email" id="settings-email" required placeholder="Your email">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="settings-phone">Phone Number</label>
+                            <input type="tel" id="settings-phone" placeholder="Your phone number">
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save" aria-hidden="true"></i> Update Profile
+                        </button>
+                    </form>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Change Password</h3>
+                    <form id="password-form">
+                        <div class="form-group">
+                            <label for="current-password">Current Password</label>
+                            <input type="password" id="current-password" required placeholder="Enter current password">
+                        </div>
+                        <div class="form-group">
+                            <label for="new-password">New Password</label>
+                            <input type="password" id="new-password" required placeholder="Enter new password (min 6 characters)">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm-new-password">Confirm New Password</label>
+                            <input type="password" id="confirm-new-password" required placeholder="Confirm new password">
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-key" aria-hidden="true"></i> Change Password
+                        </button>
+                    </form>
+                </div>
+
+                <div class="settings-section" id="admin-settings" style="display:none">
+                    <h3><i class="fas fa-shield-alt" aria-hidden="true"></i> Admin Settings</h3>
+                    <form id="admin-settings-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="tax-rate">Tax Rate (%)</label>
+                                <input type="number" id="tax-rate" min="0" max="100" step="0.1" value="8" aria-label="Tax rate percentage">
+                            </div>
+                            <div class="form-group">
+                                <label for="delivery-fee">Delivery Fee (₱)</label>
+                                <input type="number" id="delivery-fee" min="0" step="0.01" value="50.00" aria-label="Delivery fee in Philippine peso">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="discount-code">Discount Code</label>
+                                <input type="text" id="discount-code" value="PIZZA10" placeholder="Discount code">
+                            </div>
+                            <div class="form-group">
+                                <label for="discount-percent">Discount (%)</label>
+                                <input type="number" id="discount-percent" min="0" max="100" value="10" aria-label="Discount percentage">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save" aria-hidden="true"></i> Save Settings
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== ORDER HISTORY PAGE ======================== -->
+        <section id="orders" class="page" aria-label="Order History">
+            <div class="page-header">
+                <h1>Order History</h1>
+                <p>Track your past orders and reorder your favorites</p>
+            </div>
+
+            <div class="order-history-container">
+                <div id="order-history-list" role="list"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-pizza-slice" aria-hidden="true"></i> Pizza Palace</h3>
+                <p>Authentic Italian pizza made with love since 1985. We bring the taste of Italy to your doorstep.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home" onclick="navigateTo('home'); return false;">Home</a></li>
+                    <li><a href="#menu" onclick="navigateTo('menu'); return false;">Menu</a></li>
+                    <li><a href="#order" onclick="navigateTo('order'); return false;">Order Online</a></li>
+                    <li><a href="#" onclick="return false;">About Us</a></li>
+                    <li><a href="#" onclick="return false;">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-phone" aria-hidden="true"></i> <a href="tel:+0991456625">(099) 145-6625</a></p>
+                <p><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:info@d&m'spizza.com">info@d&m'spizza.com</a></p>
+                <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Mawaque Resettlemnt, 3RD GATE</p>
+                <p><i class="fas fa-clock" aria-hidden="true"></i> Mon-Sun: 11:00 AM - 11:00 PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 D&M'S PIZZA. All rights reserved. | <a href="#" onclick="return false;">Privacy Policy</a> | <a href="#" onclick="return false;">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</body>
+</html>
